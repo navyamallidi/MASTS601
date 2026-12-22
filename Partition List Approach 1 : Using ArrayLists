@@ -1,0 +1,100 @@
+
+import java.util.*;
+
+class Node {
+    int data;
+    Node next;
+
+    Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+
+public class Main {
+
+    public static Node partition(Node head, int x) {
+
+        ArrayList<Integer> less = new ArrayList<>();
+        ArrayList<Integer> greater = new ArrayList<>();
+
+        Node temp = head;
+        while (temp != null) {
+
+            if (temp.data < x) {
+                less.add(temp.data);
+            } else {
+                greater.add(temp.data);
+            }
+
+            temp = temp.next;
+        }
+
+        less.addAll(greater);
+
+        Node newHead = null;
+        Node tail = null;
+
+        for (int value : less) {
+
+            Node newNode = new Node(value);
+
+            if (newHead == null) {
+                newHead = newNode;
+                tail = newNode;
+            } else {
+                tail.next = newNode;
+                tail = newNode;
+            }
+        }
+
+        return newHead;
+    }
+
+    public static void display(Node head) {
+
+        Node temp = head;
+
+        while (temp != null) {
+            System.out.print(temp.data + " ");
+            temp = temp.next;
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter number of nodes:");
+        int n = sc.nextInt();
+
+        Node head = null;
+        Node tail = null;
+
+        System.out.println("Enter linked list elements:");
+
+        for (int i = 0; i < n; i++) {
+
+            int value = sc.nextInt();
+            Node newNode = new Node(value);
+
+            if (head == null) {
+                head = newNode;
+                tail = newNode;
+            } else {
+                tail.next = newNode;
+                tail = newNode;
+            }
+        }
+
+        System.out.println("Enter x:");
+        int x = sc.nextInt();
+
+        head = partition(head, x);
+
+        System.out.println("Partitioned Linked List:");
+        display(head);
+
+        sc.close();
+    }
+}
