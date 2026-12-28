@@ -1,0 +1,74 @@
+import java.util.*;
+
+public class Main {
+
+    public static boolean validateStackSequences(int[] pushed, int[] popped) {
+        return search(pushed, popped, 0, new Stack<>(), new ArrayList<>());
+    }
+
+    private static boolean matches(List<Integer> out, int[] popped) {
+        for (int k = 0; k < popped.length; k++) {
+            if (out.get(k) != popped[k])
+                return false;
+        }
+        return true;
+    }
+
+    private static boolean search(int[] pushed, int[] popped, int i,
+                                  Stack<Integer> stack, List<Integer> out) {
+
+        if (out.size() == pushed.length)
+            return matches(out, popped);
+
+
+        if (i < pushed.length) {
+            stack.push(pushed[i]);
+
+            boolean found = search(pushed, popped, i + 1, stack, out);
+
+            stack.pop();
+
+            if (found) return true;
+        }
+
+
+        if (!stack.isEmpty()) {
+            int top = stack.pop();
+            out.add(top);
+
+            boolean found = search(pushed, popped, i, stack, out);
+
+            out.remove(out.size() - 1);
+            stack.push(top);
+
+            if (found) return true;
+        }
+
+        return false;
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of elements: ");
+        int n = sc.nextInt();
+
+        int[] pushed = new int[n];
+        int[] popped = new int[n];
+
+        System.out.println("Enter pushed elements:");
+        for (int i = 0; i < n; i++) {
+            pushed[i] = sc.nextInt();
+        }
+
+        System.out.println("Enter popped elements:");
+        for (int i = 0; i < n; i++) {
+            popped[i] = sc.nextInt();
+        }
+
+        System.out.println(validateStackSequences(pushed, popped));
+
+        sc.close();
+    }
+}
