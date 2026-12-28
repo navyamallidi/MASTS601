@@ -1,0 +1,106 @@
+
+import java.util.*;
+
+class MyStack {
+
+    private Queue<Integer> q1 = new LinkedList<>();
+    private Queue<Integer> q2 = new LinkedList<>();
+
+
+    public void push(int x) {
+        q1.add(x);
+    }
+
+
+    public int pop() {
+
+        while (q1.size() > 1) {
+            q2.add(q1.remove());
+        }
+
+        int top = q1.remove();
+
+        Queue<Integer> t = q1;
+        q1 = q2;
+        q2 = t;
+
+        return top;
+    }
+
+
+    public int top() {
+
+        int top = pop();
+        q1.add(top);
+
+        return top;
+    }
+
+
+    public boolean empty() {
+        return q1.isEmpty();
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        MyStack s = new MyStack();
+
+        int choice, x;
+
+        do {
+            System.out.println("\n1. Push");
+            System.out.println("2. Pop");
+            System.out.println("3. Top");
+            System.out.println("4. Check Empty");
+            System.out.println("5. Exit");
+
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+
+                case 1:
+                    System.out.print("Enter element: ");
+                    x = sc.nextInt();
+                    s.push(x);
+                    System.out.println("Element inserted");
+                    break;
+
+                case 2:
+                    if (s.empty()) {
+                        System.out.println("Stack is empty");
+                    } else {
+                        System.out.println("Removed element: " + s.pop());
+                    }
+                    break;
+
+                case 3:
+                    if (s.empty()) {
+                        System.out.println("Stack is empty");
+                    } else {
+                        System.out.println("Top element: " + s.top());
+                    }
+                    break;
+
+                case 4:
+                    System.out.println(s.empty() ?
+                        "Stack is empty" : "Stack is not empty");
+                    break;
+
+                case 5:
+                    System.out.println("Exiting...");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice");
+            }
+
+        } while (choice != 5);
+
+        sc.close();
+    }
+}
