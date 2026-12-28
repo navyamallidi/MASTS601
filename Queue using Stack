@@ -1,0 +1,96 @@
+
+import java.util.*;
+
+class MyQueue {
+
+    private Stack<Integer> in = new Stack<>();
+    private Stack<Integer> out = new Stack<>();
+
+    // Insert an element
+    public void push(int x) {
+        in.push(x);
+    }
+
+    // Remove the front element
+    public int pop() {
+        peek();
+        return out.pop();
+    }
+
+    // Display the front element
+    public int peek() {
+        if (out.isEmpty()) {
+            while (!in.isEmpty()) {
+                out.push(in.pop());
+            }
+        }
+        return out.peek();
+    }
+
+    // Check whether queue is empty
+    public boolean empty() {
+        return in.isEmpty() && out.isEmpty();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        MyQueue q = new MyQueue();
+
+        int choice, x;
+
+        do {
+            System.out.println("\n1. Push");
+            System.out.println("2. Pop");
+            System.out.println("3. Peek");
+            System.out.println("4. Check Empty");
+            System.out.println("5. Exit");
+
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+
+                case 1:
+                    System.out.print("Enter element: ");
+                    x = sc.nextInt();
+                    q.push(x);
+                    System.out.println("Element inserted");
+                    break;
+
+                case 2:
+                    if (q.empty()) {
+                        System.out.println("Queue is empty");
+                    } else {
+                        System.out.println("Removed element: " + q.pop());
+                    }
+                    break;
+
+                case 3:
+                    if (q.empty()) {
+                        System.out.println("Queue is empty");
+                    } else {
+                        System.out.println("Front element: " + q.peek());
+                    }
+                    break;
+
+                case 4:
+                    System.out.println(q.empty() ?
+                        "Queue is empty" : "Queue is not empty");
+                    break;
+
+                case 5:
+                    System.out.println("Exiting...");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice");
+            }
+
+        } while (choice != 5);
+
+        sc.close();
+    }
+}
