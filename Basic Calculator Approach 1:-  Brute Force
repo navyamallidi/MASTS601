@@ -1,0 +1,68 @@
+
+import java.util.Scanner;
+
+public class Main {
+
+    public static int calculate(String s) {
+
+        s = s.replace(" ", "");
+
+        while (s.contains("(")) {
+
+            int close = s.indexOf(')');
+            int open = s.lastIndexOf('(', close);
+
+            int value = evaluate(s.substring(open + 1, close));
+
+            s = s.substring(0, open) + value
+                    + s.substring(close + 1);
+        }
+
+        return evaluate(s);
+    }
+
+    private static int evaluate(String e) {
+
+        int result = 0, num = 0, sign = 1;
+        boolean hasNum = false;
+
+        for (char c : e.toCharArray()) {
+
+            if (Character.isDigit(c)) {
+
+                num = num * 10 + (c - '0');
+                hasNum = true;
+
+            } else {
+
+                if (hasNum) {
+
+                    result += sign * num;
+                    num = 0;
+                    sign = 1;
+                    hasNum = false;
+                }
+
+                if (c == '-') {
+                    sign = -sign;
+                }
+            }
+        }
+
+        return result + sign * num;
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter an arithmetic expression:");
+        String s = sc.nextLine();
+
+        int result = calculate(s);
+
+        System.out.println("Result: " + result);
+
+        sc.close();
+    }
+}
