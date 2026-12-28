@@ -1,0 +1,59 @@
+import java.util.*;
+
+public class Main {
+
+    private static String best;
+
+    private static void build(String num, int start, int need, StringBuilder cur) {
+
+        if (need == 0) {
+            String t = cur.toString();
+
+            if (best == null || t.compareTo(best) < 0)
+                best = t;
+
+            return;
+        }
+
+        for (int i = start; i <= num.length() - need; i++) {
+
+            cur.append(num.charAt(i));
+
+            build(num, i + 1, need - 1, cur);
+
+            cur.deleteCharAt(cur.length() - 1);
+        }
+    }
+
+    public static String removeKdigits(String num, int k) {
+
+        best = null;
+
+        build(num, 0, num.length() - k, new StringBuilder());
+
+        int i = 0;
+
+        while (i < best.length() && best.charAt(i) == '0') {
+            i++;
+        }
+
+        return i == best.length() ? "0" : best.substring(i);
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter the number: ");
+        String num = sc.nextLine();
+
+        System.out.print("Enter k: ");
+        int k = sc.nextInt();
+
+        String result = removeKdigits(num, k);
+
+        System.out.println("Smallest number after removing " + k + " digits: " + result);
+
+        sc.close();
+    }
+}
